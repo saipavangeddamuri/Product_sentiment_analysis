@@ -85,34 +85,45 @@ Displays frequently used words from customer reviews to help understand common o
 Provides a simple interface where users can enter reviews, upload files and view results.
 
 
-⚫ Project Structure
+⚫ Repository Branches & Project Structure
 
-Product-Review-Sentiment-Analyzer/
+The repository is organized into `main` (which holds the complete integrated project and documentation) and three categorized branches for each stage of the workflow:
+
+| Branch | Purpose | Included Files |
+|---|---|---|
+| `main` | Complete integrated codebase & documentation | All project files + `README.md` |
+| `data-preprocessing` | Data exploration, cleaning, and processed dataset | `preprocessing code/analysis.ipynb`, `processed data/cleaned_reviews.csv.gz` |
+| `model` | Model training, inference script, and trained artifacts | `train_model.py`, `predict.py`, `predict.cpython-315.pyc`, `sentiment_pipeline.joblib`, `model_metadata.json` |
+| `streamlit-frontend` | Streamlit web application, UI config, and tests | `app.py`, `.streamlit/config.toml`, `tests/test_app.py`, `requirements.txt`, `pyrightconfig.json`, `.gitignore` |
+
+### `main` File System
+
+```text
+Product_sentiment_analysis/
 │
-├── data/
-│   ├── raw/
-│   └── processed/
+├── preprocessing code/                 # [Branch: data-preprocessing]
+│   └── analysis.ipynb                  # Data exploration and preprocessing notebook
 │
-├── model/
-│   ├── train_model.py
-│   ├── predict.py
-│   ├── sentiment_pipeline.joblib
-│   └── model_metadata.json
+├── processed data/                     # [Branch: data-preprocessing]
+│   └── cleaned_reviews.csv.gz          # Cleaned and preprocessed review dataset
 │
-├── streamlit/
-│   ├── app.py
-│   ├── predict.py
-│   ├── Product_sentiment_analysis/
-│   ├── tests/
-│   ├── .streamlit/
-│   └── requirements.txt
+├── train_model.py                      # [Branch: model] ML model training & evaluation script
+├── predict.py                          # [Branch: model] Sentiment prediction helper module
+├── predict.cpython-315.pyc             # [Branch: model] Compiled Python bytecode for predict.py
+├── sentiment_pipeline.joblib           # [Branch: model] Saved TF-IDF + classifier pipeline
+├── model_metadata.json                 # [Branch: model] Model metrics and configuration metadata
 │
-├── reports/
-│   └── model_evaluation.txt
+├── app.py                              # [Branch: streamlit-frontend] Streamlit web application
+├── .streamlit/                         # [Branch: streamlit-frontend]
+│   └── config.toml                     # Streamlit theme and server configuration
+├── tests/                              # [Branch: streamlit-frontend]
+│   └── test_app.py                     # Automated tests for the Streamlit app
+├── requirements.txt                    # [Branch: streamlit-frontend] Python dependencies
+├── pyrightconfig.json                  # [Branch: streamlit-frontend] Type-checker configuration
+├── .gitignore                          # [Branch: streamlit-frontend] Git ignore rules
 │
-├── requirements.txt
-├── README.md
-└── .gitignore
+└── README.md                           # [Branch: main] Project & branch documentation
+```
 
 
 ⚫ Model Evaluation
