@@ -1,7 +1,0 @@
-{
-  "extraPaths": [
-    ".",
-    "../model"
-  ],
-  "typeCheckingMode": "basic"
-}
